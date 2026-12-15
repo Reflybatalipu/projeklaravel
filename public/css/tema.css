@@ -1,0 +1,88 @@
+/* =========================================
+   Variabel & Base Style (dari root.txt)
+   ========================================= */
+:root {
+    --biru-navbar: #1837a8;
+    --biru-terang: #007bff;
+    --biru-sedang: #1565c0;
+    --biru-garis: #0a74ff;
+    --navy: #1b3e9a;
+    --footer: #082b5f;
+    --teks-judul: #14284b;
+
+    /* Menimpa variabel bawaan Bootstrap */
+    --bs-body-font-family: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --bs-body-bg: #f0f4ff;
+    --bs-body-color: #1f2a44;
+    --bs-border-radius: 0.75rem;
+    --bs-link-color-rgb: 24, 55, 168;
+    --bs-link-hover-color-rgb: 15, 47, 138;
+}
+
+body.auth-body {
+    background-color: var(--bs-body-bg);
+}
+
+/* =========================================
+   Halaman Autentikasi (Registrasi/Login)
+   ========================================= */
+.auth-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(24, 55, 168, 0.08);
+    width: 100%;
+    max-width: 800px; /* Card lebar */
+    padding: 2.5rem;
+}
+
+.auth-card .form-label {
+    font-weight: 700;
+    color: var(--teks-judul);
+    font-size: 0.9rem;
+}
+
+.auth-card .form-control {
+    padding: 0.7rem 0.9rem;
+    border-color: #cfd9ef;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.auth-card .form-control:focus {
+    border-color: var(--biru-garis);
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+/* Tombol Utama (Daftar) */
+.btn-navy {
+    padding: 0.8rem 1.5rem;
+    border: 0;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #1e48b4 0%, #17338a 100%);
+    box-shadow: 0 4px 12px rgba(23, 51, 138, 0.25);
+    font-weight: 700;
+    color: #fff;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-navy:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 16px rgba(23, 51, 138, 0.3);
+    color: #fff;
+}
+
+/* Tombol Login (Outline) */
+.btn-outline-navy {
+    padding: 0.7rem 1.5rem;
+    border: 2px solid var(--biru-navbar);
+    border-radius: 8px;
+    background: transparent;
+    font-weight: 700;
+    color: var(--biru-navbar);
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-outline-navy:hover {
+    background: var(--biru-navbar);
+    color: #fff;
+}
