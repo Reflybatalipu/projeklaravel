@@ -67,7 +67,7 @@
                     <label for="hubungan_keluarga" class="form-label">Hubungan Keluarga</label>
                     <select name="hubungan_keluarga" id="hubungan_keluarga" class="form-select @error('hubungan_keluarga') is-invalid @enderror" required>
                         <option value="">-- Pilih Hubungan Keluarga --</option>
-                        @foreach (['Istri', 'Anak', 'Orang Tua', 'Mertua', 'Famili Lain'] as $opsi)
+                        @foreach (['Istri', 'Anak', 'Orang Tua', 'Mertua'] as $opsi)
                             <option value="{{ $opsi }}" {{ old('hubungan_keluarga') == $opsi ? 'selected' : '' }}>{{ $opsi }}</option>
                         @endforeach
                     </select>

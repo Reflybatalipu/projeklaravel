@@ -22,8 +22,8 @@ class PendudukController extends Controller
         $user = Auth::user();
         abort_unless($user->isWarga(), 403);
 
-        $kk = $user->kartuKeluarga()->with('rw')->first();
-        $penduduk = $kk->kepala()->first();
+        $kk = $user->kartuKeluarga()->with('rw')->firstOrFail();
+        $penduduk = $kk->kepala()->firstOrFail();
 
         $lengkap = $kk && $penduduk
             && $kk->rukun_warga_id
