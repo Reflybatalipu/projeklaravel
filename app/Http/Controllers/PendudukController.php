@@ -117,10 +117,6 @@ class PendudukController extends Controller
                 'status_perkawinan' => $validasi['status_perkawinan'],
             ]);
         });
-        if (!$kk || !$kk->kepala) {
-            return redirect()->route('beranda.penduduk')
-                ->with('error', 'Kartu Keluarga ini sudah nonaktif (arsip) atau Kepala Keluarga belum tersedia.');
-        }
 
         return redirect()->route('beranda.penduduk')->with('success', 'Data berhasil disimpan.');
     }
@@ -140,9 +136,6 @@ class PendudukController extends Controller
         }
         $penduduk = $kk->kepala;
 
-        if (!$kk || !$kk->kepala) {
-            return redirect()->route('beranda.penduduk')->with('error', 'Kartu Keluarga ini sudah nonaktif (arsip) atau Kepala Keluarga belum tersedia.');
-        }
         return view('penduduk/tambah_anggota', compact('user', 'kk', 'penduduk'));
     }
 

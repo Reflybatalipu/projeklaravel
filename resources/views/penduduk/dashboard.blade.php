@@ -179,15 +179,25 @@
 
     {{-- ===== Tab Anggota Keluarga ===== --}}
     <div id="tab-keluarga" class="tab-panel {{ session('tab') == 'keluarga' ? 'active' : '' }}" role="tabpanel">
-        <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-4">
-            <div>
-                <h2 class="h4 mb-1">Data anggota keluarga</h2>
-                <p class="mb-0 text-secondary">{{ $anggotaKeluarga->count() }} anggota terdaftar dalam kartu keluarga Anda.</p>
-            </div>
+       <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-4">
+        <div>
+            <h2 class="h4 mb-1">Data anggota keluarga</h2>
+            <p class="mb-0 text-secondary">{{ $anggotaKeluarga->count() }} anggota terdaftar dalam kartu keluarga Anda.</p>
+        </div>
+
+        @if ($lengkap)
             <a href="{{ url('/tambah_anggota') }}" class="btn btn-primary">
                 <i class="bi bi-plus-lg"></i> Tambah anggota keluarga
             </a>
-        </div>
+        @else
+            <button type="button"
+                    class="btn btn-outline-secondary"
+                    disabled
+                    title="Lengkapi biodata kepala keluarga terlebih dahulu">
+                <i class="bi bi-lock"></i> Lengkapi biodata dulu
+            </button>
+        @endif
+    </div>
 
         @forelse ($anggotaKeluarga as $anggota)
             @php $aktif = $anggota->status_kependudukan == 'aktif'; @endphp
@@ -234,10 +244,20 @@
             <div class="kartu text-center p-5">
                 <i class="bi bi-people fs-1 text-primary"></i>
                 <h3 class="h5 mt-3">Belum ada anggota keluarga</h3>
-                <p class="text-secondary">Tambahkan anggota keluarga Anda agar datanya tercatat.</p>
-                <a href="{{ url('/tambah_anggota') }}" class="btn btn-primary">
-                    <i class="bi bi-plus-lg"></i> Tambah anggota keluarga
-                </a>
+
+                @if ($lengkap)
+                    <p class="text-secondary">Tambahkan anggota keluarga Anda agar datanya tercatat.</p>
+                    <a href="{{ url('/tambah_anggota') }}" class="btn btn-primary">
+                        <i class="bi bi-plus-lg"></i> Tambah anggota keluarga
+                    </a>
+                @else
+                    <p class="text-secondary mb-3">
+                        Lengkapi biodata Kepala Keluarga terlebih dahulu sebelum menambahkan anggota keluarga.
+                    </p>
+                    <button type="button" class="btn btn-outline-secondary" disabled>
+                        <i class="bi bi-lock"></i> Tambah anggota keluarga
+                    </button>
+                @endif
             </div>
         @endforelse
     </div>
